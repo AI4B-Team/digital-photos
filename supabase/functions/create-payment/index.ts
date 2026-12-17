@@ -86,10 +86,9 @@ serve(async (req) => {
     }
 
     const sessionParams: any = {
-      // Auto-shows every payment method enabled in the Stripe Dashboard
-      // (cards, Afterpay, Klarna, Affirm, Apple Pay, Google Pay) based on
-      // customer location and order amount. Required for truthful BNPL display.
-      automatic_payment_methods: { enabled: true },
+      // Omitting payment_method_types lets Stripe Checkout automatically show
+      // every payment method enabled in the Stripe Dashboard (cards, Afterpay,
+      // Klarna, Affirm, Apple Pay, Google Pay) for the customer's region/amount.
       line_items: stripeLineItems,
       mode: "payment",
       success_url: `${origin}/delivery?session_id={CHECKOUT_SESSION_ID}`,
@@ -119,7 +118,22 @@ serve(async (req) => {
       sessionParams.customer_email = email;
     }
 
-    const checkoutSession = await stripe.checkout.sessions.create(sessionParams);
+    let checkoutSession;
+    try {
+      checkoutSession = await stripe.checkout.sessions.create(sessionParams);
+    } catch (stripeErr: any) {
+      if (
+        typeof stripeErr?.message === "string" &&
+        stripeErr.message.includes("No valid payment method types")
+      ) {
+        checkoutSession = await stripe.checkout.sessions.create({
+          ...sessionParams,
+          payment_method_types: ["card"],
+        });
+      } else {
+        throw stripeErr;
+      }
+    }
 
     // Store stripe_session_id + print details in our DB session
     const isUuid = (v: unknown) =>
