@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.4"
   }
   public: {
     Tables: {
@@ -23,10 +23,11 @@ export type Database = {
           id: string
           ordered: boolean
           ordered_at: string | null
-          portraits: Json
+          portraits: NonNullable<Json>
           session_id: string | null
           source_photo_url: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -35,7 +36,7 @@ export type Database = {
           id?: string
           ordered?: boolean
           ordered_at?: string | null
-          portraits?: Json
+          portraits?: NonNullable<Json>
           session_id?: string | null
           source_photo_url?: string | null
         }
@@ -47,7 +48,7 @@ export type Database = {
           id?: string
           ordered?: boolean
           ordered_at?: string | null
-          portraits?: Json
+          portraits?: NonNullable<Json>
           session_id?: string | null
           source_photo_url?: string | null
         }
@@ -64,6 +65,7 @@ export type Database = {
           order_id: string | null
           topic: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -95,6 +97,7 @@ export type Database = {
           session_id: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -122,6 +125,7 @@ export type Database = {
           url: string | null
           url_hd: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -157,6 +161,7 @@ export type Database = {
           reminder_type: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           email: string
           id?: string
@@ -192,6 +197,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -221,6 +227,7 @@ export type Database = {
           max_uses: number | null
           used_count: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -254,6 +261,7 @@ export type Database = {
           quote: string
           rating: number
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           created_at?: string
@@ -282,6 +290,7 @@ export type Database = {
           room_id: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           regenerated_at?: string
           room_id: string
@@ -325,6 +334,7 @@ export type Database = {
           user_id: string | null
           vip_purchased: boolean | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string | null
@@ -393,6 +403,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -416,6 +427,7 @@ export type Database = {
           session_id: string | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           email_sent?: boolean | null
           event_type?: string | null
